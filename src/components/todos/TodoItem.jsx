@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
+import { useTodos } from "../../contexts/todos/useTodos";
 
-const TodoItem = ({
-  todo,
-  isEdit, //true or false
-  onEdit,
-  onCancel,
-  onSaveEdit,
-  onDelete,
-  onToggle,
-}) => {
+const TodoItem = ({ todo, editId, onStartEdit, onEndEdit }) => {
   //js
+  const { toggleTodo, deleteTodo, editTodo } = useTodos();
   const [editTitle, setEditTitle] = useState(todo.title);
+  // 내가 수정중임을 체크함.
+  // const [isEdit, setIsEdit] = useState(false);
+  const isEdit = todo.id === editId; //true 이면 편집중, false 거나 null 이면 편집 아님
 
   // isEdit 이 true 면 계속 업데이트
   // isEdit 이 true 면 todo.title 을 계속 업데이트
@@ -22,16 +19,18 @@ const TodoItem = ({
 
   const handleToggle = () => {
     // console.log(todo.id, "번의 completed 가 변경됨");
-    onToggle(todo.id);
+    toggleTodo(todo.id);
   };
 
   const handleEdit = () => {
-    onEdit(todo.id);
+    // 상태 변경
+    onStartEdit(todo.id);
   };
 
   const hanedlEditDelete = () => {
     // console.log(todo.id, "삭제");
-    onDelete(todo.id);
+    deleteTodo(todo.id);
+    onEndEdit();
   };
   const handleEditkeyDown = e => {
     if (e.key === "Enter") {
@@ -43,14 +42,15 @@ const TodoItem = ({
     if (editTitle.trim()) {
       // 실제로 todos 의 목록에 업데이트 진행
       // console.log(todo.id, "업데이트", editTitle, "변경 필요");
-      onSaveEdit(todo.id, editTitle);
+      editTodo(todo.id, editTitle);
+      onEndEdit();
     }
   };
 
   const handleEditCancel = () => {
     // 취소했으니까 원본 타이틀로 복구
     setEditTitle(todo.title);
-    onCancel();
+    onEndEdit();
   };
 
   // -------------------스타일

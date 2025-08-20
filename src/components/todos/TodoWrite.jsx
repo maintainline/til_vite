@@ -1,12 +1,15 @@
 import { useState } from "react";
+import { useTodos } from "../../contexts/todos/useTodos";
 
-const TodoWrite = ({ handleTodoAdd }) => {
+const TodoWrite = ({ onEndEdit }) => {
   //js
+  const { addTodo } = useTodos();
   const [title, setTitle] = useState("");
 
   const handleKeyDown = e => {
     if (e.key === "Enter") {
       handleSave();
+      onEndEdit();
     }
   };
 
@@ -18,8 +21,9 @@ const TodoWrite = ({ handleTodoAdd }) => {
         title: title,
         completed: false,
       };
-      handleTodoAdd(newTodo);
+      addTodo(newTodo);
       setTitle("");
+      onEndEdit();
     }
   };
 
