@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { useTodos } from "../../contexts/todos/useTodos";
+import { useNavigate } from "react-router-dom";
 
-const TodoWrite = ({ onEndEdit }) => {
+const TodoWrite = () => {
   //js
   const { addTodo } = useTodos();
   const [title, setTitle] = useState("");
+  const navigate = useNavigate();
 
   const handleKeyDown = e => {
     if (e.key === "Enter") {
       handleSave();
-      onEndEdit();
     }
   };
 
@@ -23,7 +24,8 @@ const TodoWrite = ({ onEndEdit }) => {
       };
       addTodo(newTodo);
       setTitle("");
-      onEndEdit();
+      // 목록페이지로 이동!
+      navigate("/todos");
     }
   };
 
